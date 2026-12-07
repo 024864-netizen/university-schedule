@@ -95,3 +95,4 @@ https://github.com/024864-netizen/university-schedule
 ## Висновок
 
 Проєкт містить frontend та backend частини, підключену базу даних, систему авторизації та захист API. Застосунок розгорнуто на GitHub Pages і Render.
+Звіт Lighthouse збережено у файлі lighthouse-mobile.html у папці docs/lab10.
