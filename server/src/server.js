@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 
+import authRoutes from "./routes/authRoutes.js";
 import disciplineRoutes from "./routes/disciplineRoutes.js";
 import { requestLogger } from "./middleware/logger.js";
 import { errorHandler } from "./middleware/errorHandler.js";
@@ -27,7 +28,7 @@ app.get("/api/v1/health", (req, res) => {
     message: "University Schedule API is running",
   });
 });
-
+app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/disciplines", disciplineRoutes);
 
 app.use((req, res) => {

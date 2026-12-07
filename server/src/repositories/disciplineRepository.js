@@ -3,8 +3,16 @@ import { pool } from "../config/database.js";
 
 
 export const findAll = async (limit = 10, offset = 0) => {
-    const safeLimit = Math.max(1, Math.min(100, Number(limit) || 10));
-    const safeOffset = Math.max(0, Number(offset) || 0);
+    const parsedLimit = Number(limit);
+    const parsedOffset = Number(offset);
+
+    const safeLimit = Number.isInteger(parsedLimit)
+        ? Math.max(1, Math.min(100, parsedLimit))
+        : 10;
+
+    const safeOffset = Number.isInteger(parsedOffset)
+        ? Math.max(0, parsedOffset)
+        : 0;
 
     const [rows] = await pool.query(
         `SELECT id, code, name, credits, semester, description, created_at

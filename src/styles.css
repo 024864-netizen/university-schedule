@@ -368,3 +368,7 @@ body {
     }
 }
 
+.record-list {
+    min-height: 500px;
+    align-content: start;
+}

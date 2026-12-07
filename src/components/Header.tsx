@@ -1,12 +1,35 @@
+
+import { useEffect, useState } from "react";
+import type { Theme } from "../types";
+
 interface HeaderProps {
     search: string;
     onSearchChange: (value: string) => void;
 }
 
 export function Header({ search, onSearchChange }: HeaderProps) {
+    const [theme, setTheme] = useState<Theme>(() => {
+        const saved = localStorage.getItem("theme");
+        return saved === "light" || saved === "dark" ? saved : "light";
+    });
+
+    useEffect(() => {
+        document.documentElement.dataset.theme = theme;
+        localStorage.setItem("theme", theme);
+    }, [theme]);
+
+    function toggleTheme() {
+        setTheme(current => current === "light" ? "dark" : "light");
+    }
+
     return (
         <header className="app-header">
             <h1>Університетський розклад</h1>
+
+            <button type="button" onClick={toggleTheme}>
+                {theme === "light" ? "Темна тема" : "Світла тема"}
+            </button>
+
             <label>
                 Пошук записів
                 <input

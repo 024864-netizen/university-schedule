@@ -5,16 +5,19 @@ import { Layout } from "./components/Layout";
 import { Header } from "./components/Header";
 import { RecordList } from "./components/RecordList";
 import { RecordForm } from "./components/RecordForm";
+import { LoginForm } from "./components/LoginForm";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { DetailsPage } from "./pages/DetailsPage";
 
 const API_URL = "https://university-schedule-us8g.onrender.com/api/v1/disciplines";
+const AUTH_URL = "https://university-schedule-us8g.onrender.com/api/v1/auth";
 
 export default function App() {
     const [records, setRecords] = useState<RecordItem[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const [search, setSearch] = useState("");
+    const [token, setToken] = useState("");
 
     async function loadRecords() {
         try {
@@ -39,11 +42,28 @@ export default function App() {
         void loadRecords();
     }, []);
 
+    async function handleLogin(username: string, password: string) {
+        const response = await fetch(`${AUTH_URL}/login`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, password }),
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || "Помилка входу");
+        }
+
+        setToken(result.token);
+    }
+
     async function addRecord(record: Omit<RecordItem, "id" | "created_at">) {
         const response = await fetch(API_URL, {
             method: "POST",
             headers: {
-                "Content-Type": "application/json; charset=utf-8",
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`,
             },
             body: JSON.stringify(record),
         });
@@ -73,7 +93,17 @@ export default function App() {
                         path="/"
                         element={
                             <>
-                                <RecordForm onAdd={addRecord} />
+                                {!token ? (
+                                    <LoginForm onLogin={handleLogin} />
+                                ) : (
+                                    <>
+                                        <p>Ви авторизовані</p>
+                                        <button onClick={() => setToken("")}>
+                                            Вийти
+                                        </button>
+                                        <RecordForm onAdd={addRecord} />
+                                    </>
+                                )}
 
                                 {loading ? (
                                     <p>Завантаження...</p>
