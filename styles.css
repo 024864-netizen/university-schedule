@@ -1,3 +1,4 @@
+
 @import url("tokens.css");
 
 * {
@@ -133,6 +134,7 @@ button {
         transform: translateY(1px);
     }
 
+
     a:focus-visible,
     button:focus-visible,
     input:focus-visible,
@@ -212,9 +214,20 @@ th {
     color: var(--color-text);
 }
 
+
 img {
     max-width: 100%;
     height: auto;
+}
+
+.university-image {
+    display: block;
+    width: 100%;
+    max-width: 460px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin: 12px auto 20px;
 }
 
 @media (max-width: 800px) {
@@ -242,6 +255,7 @@ img {
     }
 }
 
+
 @media (max-width: 500px) {
     main {
         padding: var(--space-2);
@@ -254,6 +268,10 @@ img {
 
     nav a {
         display: block;
+    }
+
+    .university-image {
+        height: 130px;
     }
 }
 
@@ -285,4 +303,13 @@ html[data-theme="light"] {
 
 html[data-theme="dark"] {
     color-scheme: dark;
+}
+img.university-image {
+    display: block;
+    width: 100%;
+    max-width: 460px;
+    height: 150px;
+    object-fit: cover;
+    margin: 20px auto;
+    border-radius: 12px;
 }

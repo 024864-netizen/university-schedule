@@ -8,6 +8,7 @@ import { RecordForm } from "./components/RecordForm";
 import { LoginForm } from "./components/LoginForm";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { DetailsPage } from "./pages/DetailsPage";
+import universityImage from "./assets/university.png";
 
 const API_URL = "https://university-schedule-us8g.onrender.com/api/v1/disciplines";
 const AUTH_URL = "https://university-schedule-us8g.onrender.com/api/v1/auth";
@@ -93,6 +94,11 @@ export default function App() {
                         path="/"
                         element={
                             <>
+                                <img
+                                    src={universityImage}
+                                    alt="Університетська аудиторія для проведення занять"
+                                    className="university-image"
+                                />
                                 {!token ? (
                                     <LoginForm onLogin={handleLogin} />
                                 ) : (
