@@ -86,9 +86,11 @@ export default function App() {
 
     return (
         <BrowserRouter basename={import.meta.env.BASE_URL}>
-            <Layout>
-                <Header search={search} onSearchChange={setSearch} />
-
+            <Layout
+                header={
+                    <Header search={search} onSearchChange={setSearch} />
+                }
+            >
                 <Routes>
                     <Route
                         path="/"

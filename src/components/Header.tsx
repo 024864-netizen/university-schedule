@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import type { Theme } from "../types";
 
@@ -26,19 +25,28 @@ export function Header({ search, onSearchChange }: HeaderProps) {
         <header className="app-header">
             <h1>Університетський розклад</h1>
 
-            <button type="button" onClick={toggleTheme}>
-                {theme === "light" ? "Темна тема" : "Світла тема"}
-            </button>
+            <nav aria-label="Головна навігація">
+                <ul>
+                    <li><a href="/">Головна</a></li>
+                    <li><a href="/#records">Дисципліни</a></li>
+                </ul>
+            </nav>
 
-            <label>
-                Пошук записів
-                <input
-                    type="search"
-                    value={search}
-                    onChange={(event) => onSearchChange(event.target.value)}
-                    placeholder="Введіть назву..."
-                />
-            </label>
+            <div className="header-controls">
+                <button type="button" onClick={toggleTheme}>
+                    {theme === "light" ? "Темна тема" : "Світла тема"}
+                </button>
+
+                <label>
+                    Пошук записів
+                    <input
+                        type="search"
+                        value={search}
+                        onChange={(event) => onSearchChange(event.target.value)}
+                        placeholder="Введіть назву..."
+                    />
+                </label>
+            </div>
         </header>
     );
 }

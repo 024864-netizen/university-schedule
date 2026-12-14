@@ -1,4 +1,3 @@
-
 import { Link } from "react-router-dom";
 import type { RecordItem } from "../types";
 
@@ -14,7 +13,12 @@ export function RecordCard({ record }: RecordCardProps) {
             <p><strong>Кредити:</strong> {record.credits}</p>
             <p><strong>Семестр:</strong> {record.semester}</p>
             <p>{record.description}</p>
-            <Link to={`/details/${record.id}`}>Детальніше</Link>
+
+            <div className="card-footer">
+                <Link to={`/details/${record.id}`} className="button">
+                    Детальніше
+                </Link>
+            </div>
         </article>
     );
 }
